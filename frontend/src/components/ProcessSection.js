@@ -6,10 +6,10 @@ const ProcessSection = ({ data }) => {
   const [sortBy, setSortBy] = useState('cpu'); // 'cpu', 'memory', 'name', 'pid'
   const [sortOrder, setSortOrder] = useState('desc'); // 'asc', 'desc'
 
-  if (!data || !data.processes) return null;
-
-  // Filter and sort processes
+  // Filter and sort processes - moved before conditional return
   const filteredAndSortedProcesses = useMemo(() => {
+    if (!data || !data.processes) return [];
+    
     let filtered = data.processes.filter(proc =>
       proc.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       proc.pid.toString().includes(searchTerm)
@@ -46,7 +46,9 @@ const ProcessSection = ({ data }) => {
         return valueA < valueB ? 1 : -1;
       }
     });
-  }, [data.processes, searchTerm, sortBy, sortOrder]);
+  }, [data, searchTerm, sortBy, sortOrder]);
+
+  if (!data || !data.processes) return null;
 
   const handleSort = (column) => {
     if (sortBy === column) {

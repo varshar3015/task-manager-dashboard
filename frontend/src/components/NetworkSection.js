@@ -1,5 +1,5 @@
 import React from 'react';
-import { Wifi, Upload, Download, Network, Globe, Router } from 'lucide-react';
+import { Wifi, Upload, Download, Network, Globe, Router, Activity } from 'lucide-react';
 import { LineChart, Line, XAxis, YAxis, ResponsiveContainer, AreaChart, Area } from 'recharts';
 
 const NetworkSection = ({ data }) => {
